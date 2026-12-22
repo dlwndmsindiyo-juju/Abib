@@ -354,12 +354,6 @@ header button:focus-visible {
   text-align: center;
 }
 
-.promtion-list > ul > li > a:last-child:hover,
-.product-list .cart:hover {
-  background: var(--color-black);
-  color: var(--color-white);
-}
-
 /* 마스크팩 */
 .maskpack-wrap {
   position: relative;
@@ -498,6 +492,7 @@ header button:focus-visible {
 /* 푸터 */
 footer {
   display: flex;
+  align-items: center;
   gap: 4rem;
   min-height: 21.875rem;
   padding: 2.625rem max(4.44%, calc((100% - var(--container-width)) / 2));
@@ -551,6 +546,34 @@ footer a:hover {
   user-select: none;
 }
 
+/* 버튼 공통 */
+.main-slider .text-box a,
+.promtion-list > ul > li > a:last-child,
+.product-list .cart,
+.more-btn a,
+.lang-toggle {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.main-slider .text-box a:is(:hover, :focus-visible),
+.promtion-list > ul > li > a:last-child:is(:hover, :focus-visible),
+.product-list .cart:is(:hover, :focus-visible),
+.story-wrap .more-btn a:is(:hover, :focus-visible),
+.lang-toggle:is(:hover, :focus-visible) {
+  background-color: var(--color-black);
+  color: var(--color-white);
+  border-color: var(--color-black);
+}
+
+.maskpack-wrap .more-btn a:is(:hover, :focus-visible) {
+  background-color: var(--color-white);
+  color: var(--color-black);
+  border-color: var(--color-white);
+}
+
 /* 반응형 */
 @media (max-width: 75rem) {
   .header-bottom .inner {
@@ -585,10 +608,8 @@ footer a:hover {
   .product-list {
     width: 100%;
   }
-
-  footer {
-    flex-direction: column;
-    gap: 2rem;
+  .footer-list {
+    font-size: 1rem;
   }
 }
 
@@ -634,13 +655,5 @@ footer a:hover {
 
   .main-slider .img-box img {
     height: 15rem;
-  }
-
-  .footer-right > ul {
-    flex-wrap: wrap;
-  }
-
-  .footer-right > ul > li {
-    flex: 1 0 7rem;
   }
 }
