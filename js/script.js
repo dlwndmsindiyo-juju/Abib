@@ -14,6 +14,23 @@ const heroSwiper = new Swiper(".main-slider", {
   keyboard: { enabled: true },
 });
 
+// Product Line 슬라이드
+const productLineSwiper = new Swiper(".product-line-list", {
+  slidesPerView: 1,
+  loop: true,
+  speed: 300,
+  effect: "fade",
+  fadeEffect: { crossFade: true },
+  navigation: {
+    prevEl: ".product-line-prev",
+    nextEl: ".product-line-next",
+  },
+  pagination: {
+    el: ".product-line-pagination",
+    clickable: true,
+  },
+});
+
 // 언어 선택
 const langMenu = document.querySelector(".lang-menu");
 const langToggle = document.querySelector(".lang-toggle");
@@ -120,13 +137,189 @@ scrollLists.forEach((list) => {
   );
 });
 
-// 프로모션 탭메뉴
-const promotionTabs = document.querySelectorAll(".promotion-tabmenu-list li");
+// 프로모션 상품 데이터
+const promotionProducts = [
+  {
+    image: "event-good-blue010.jpg",
+    name: "히알루로닉 수분 시트 마스크 데일리 픽",
+    volume: "350ml / 30ea",
+    discount: 30,
+    price: 19600,
+    originalPrice: 28000,
+    categories: ["event", "new", "mask"],
+  },
+  {
+    image: "event-good-blue02.jpg",
+    name: "히알루로닉 붐 크림 워터 튜브",
+    volume: "75ml",
+    discount: 30,
+    price: 24500,
+    originalPrice: 35000,
+    categories: ["event", "new"],
+  },
+  {
+    image: "event-good-blue03.jpg",
+    name: "수분초 히알루론 패드 하이드레이팅 터치",
+    volume: "220ml / 80pads",
+    discount: 25,
+    price: 18000,
+    originalPrice: 24000,
+    categories: ["event"],
+  },
+  {
+    image: "event-good-blue04.jpg",
+    name: "약산성 시트 마스크 아쿠아 핏",
+    volume: "30ml / 1ea",
+    discount: 30,
+    price: 2800,
+    originalPrice: 4000,
+    categories: ["event", "mask"],
+  },
+  {
+    image: "event-good-blue05.jpg",
+    name: "콜라겐 겔 마스크 수분초 젤리",
+    volume: "35g / 1ea",
+    discount: 30,
+    price: 3500,
+    originalPrice: 5000,
+    categories: ["event", "mask"],
+  },
+  {
+    image: "event-good-blue01.jpg",
+    name: "히알루로닉 붐 세럼 워터 드롭",
+    volume: "50ml",
+    discount: 30,
+    price: 22400,
+    originalPrice: 32000,
+    categories: ["new"],
+  },
+  {
+    image: "event-good-orang40.jpg",
+    name: "글루타치온 비타 시트 마스크 데일리 픽",
+    volume: "350ml / 30ea",
+    discount: 30,
+    price: 19600,
+    originalPrice: 28000,
+    categories: ["new"],
+  },
+  {
+    image: "imageye___-_imgi_56_5af14bd6f714c62c486c47dd3f66dc07.jpg",
+    name: "어성초 진정 시트 마스크 데일리 픽",
+    volume: "350ml / 30ea",
+    discount: 30,
+    price: 19600,
+    originalPrice: 28000,
+    categories: ["new"],
+  },
+  {
+    image: "imageye___-_imgi_52_7e11aaa2f5b5bfb481681f53c58fc79a.jpg",
+    name: "껌딱지 시트 마스크 어성초 스티커",
+    volume: "27ml / 1ea",
+    discount: 30,
+    price: 2800,
+    originalPrice: 4000,
+    categories: ["mask"],
+  },
+  {
+    image: "imageye___-_imgi_54_1234591900085074aedaae433050d1bc.jpg",
+    name: "약산성 시트 마스크 어성초 핏",
+    volume: "30ml / 1ea",
+    discount: 30,
+    price: 2800,
+    originalPrice: 4000,
+    categories: ["mask"],
+  },
+  {
+    image: "product-g-01.jpg",
+    name: "글루타치온좀 잡티 크림 비타 튜브",
+    volume: "75ml",
+    discount: 20,
+    price: 28000,
+    originalPrice: 35000,
+    categories: ["recommend"],
+  },
+  {
+    image: "product-g-02.jpg",
+    name: "글루타치온좀 잡티 세럼 비타 드롭",
+    volume: "50ml",
+    discount: 20,
+    price: 25600,
+    originalPrice: 32000,
+    categories: ["recommend"],
+  },
+  {
+    image: "product-g-03.jpg",
+    name: "글루타치온좀 잡티 패드 비타 터치",
+    volume: "250ml / 70pads",
+    discount: 25,
+    price: 18000,
+    originalPrice: 24000,
+    categories: ["recommend"],
+  },
+  {
+    image: "imageye___-_imgi_48_ce20251cb5ae3df34d946a65cde237d1.jpg",
+    name: "어성초 테카 캡슐 세럼 카밍 드롭",
+    volume: "50ml",
+    discount: 20,
+    price: 25600,
+    originalPrice: 32000,
+    categories: ["recommend"],
+  },
+  {
+    image: "imageye___-_imgi_69_37800ae15045ba2a4b4503e4ef423992.jpg",
+    name: "부활초 크림 뉴트리션 튜브",
+    volume: "75ml",
+    discount: 20,
+    price: 28000,
+    originalPrice: 35000,
+    categories: ["recommend"],
+  },
+];
 
+const promotionTabs = document.querySelectorAll(".promotion-tabmenu-list li");
+const promotionList = document.querySelector(".promtion-list > ul");
+
+// 선택한 상품 출력
+function renderPromotion(category) {
+  const filteredProducts = promotionProducts.filter((product) =>
+    product.categories.includes(category),
+  );
+
+  promotionList.innerHTML = filteredProducts
+    .map(
+      (product) => `
+    <li>
+      <a href="#">
+        <div class="img-box">
+          <img src="./images/${product.image}" alt="" />
+        </div>
+        <div class="text-box">
+          <h3>${product.name}</h3>
+          <p>${product.volume}</p>
+          <div class="price-wrap">
+            <strong>${product.discount}%</strong>
+            <strong>${product.price.toLocaleString("ko-KR")}</strong>
+            <span>${product.originalPrice.toLocaleString("ko-KR")}</span>
+          </div>
+        </div>
+      </a>
+      <a href="#">장바구니에 담기</a>
+    </li>
+  `,
+    )
+    .join("");
+
+  promotionList.scrollLeft = 0;
+}
+
+// 프로모션 탭메뉴
 promotionTabs.forEach((tab) => {
   tab.addEventListener("click", (e) => {
     e.preventDefault();
     promotionTabs.forEach((item) => item.classList.remove("active"));
     tab.classList.add("active");
+    renderPromotion(tab.dataset.category);
   });
 });
+
+renderPromotion("event");
