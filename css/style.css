@@ -7,3 +7,24 @@
   justify-content: center;
   align-items: center;
 }
+.header-bottom .inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 1.25rem 1.5rem;
+  background: #fff;
+}
+.header-bottom ul {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.header-bottom ul li:first-child {
+  font-weight: 700;
+}
+
+.gnb-list {
+}
