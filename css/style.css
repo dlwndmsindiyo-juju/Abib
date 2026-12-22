@@ -1,14 +1,25 @@
 header {
   position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--color-white);
 }
+
+/* 상단 프로모션 */
 .header-top {
   background: #111;
-  color: #fff;
+  color: var(--color-white);
   font-size: 0.75rem;
+  font-weight: var(--font-weight-semibold);
   height: 1.875rem;
   display: flex;
   justify-content: center;
   align-items: center;
+}
+
+/* 하단 헤더 */
+.header-bottom {
+  border-bottom: 1px solid #e2e2e2;
 }
 .header-bottom .inner {
   display: flex;
@@ -16,18 +27,69 @@ header {
   align-items: center;
   width: 100%;
   padding: 1.25rem 1.5rem;
-  background: #fff;
 }
-.header-bottom ul {
+
+.header-bottom nav,
+.gnb-list {
+  flex: 1;
+  min-width: 0;
+}
+
+.main-menu,
+.gnb-list {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 1.25rem;
+  white-space: nowrap;
 }
 
-.header-bottom ul li:first-child {
-  font-weight: 700;
+.main-menu {
+  justify-content: flex-start;
 }
 
+.main-menu > li:first-child {
+  font-weight: var(--font-weight-bold);
+  color: #007aff;
+}
+
+.main-menu a:hover,
+.gnb-list a:hover {
+  font-weight: var(--font-weight-bold);
+}
+
+/* 로고 */
+.logo {
+  flex-shrink: 0;
+}
+.logo img {
+  width: 7.5rem;
+}
+
+/* 오른쪽 gnb */
 .gnb-list {
+  justify-content: flex-end;
+}
+.gnb-list > li > a {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+
+  /* 검색, 장바구니 아이콘 */
+  .gnb-list > .cart > a > img {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  /* 장바구니 수량 */
+  .gnb-list > .cart > a > span {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 1.375rem;
+    height: 1.375rem;
+    background: var(--color-black);
+    color: var(--color-white);
+    border-radius: 50%;
+  }
 }
