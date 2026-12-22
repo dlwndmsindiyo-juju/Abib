@@ -4,9 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="/images/favicon.ico" />
-    <link rel="stylesheet" href="/css/common.css" />
+    <link rel="stylesheet" href="./css/common.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"
+    />
     <link rel="stylesheet" href="./css/style.css" />
-    <script src="/js/script.js" defer></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"
+      defer
+    ></script>
+    <script src="./js/script.js" defer></script>
     <title>abib cosmetic - 아비브 코스메틱</title>
   </head>
 
@@ -65,10 +73,9 @@
     </header>
     <!-- 2 main -->
     <main>
-      <div class="main-slider">
-        <div class="slider-wrapper">
-          <!-- ul>li*4>(div.img-box>img[src="./images/main-slider1$.jpg"])+div.text-box -->
-          <ul>
+      <div class="main-slider swiper">
+        <div class="slider-wrapper swiper-wrapper">
+          <ul class="swiper-slide">
             <li>
               <div class="img-box">
                 <img src="./images/main-slider11.jpg" alt="" />
@@ -83,7 +90,8 @@
               </div>
             </li>
           </ul>
-          <ul>
+
+          <ul class="swiper-slide">
             <li>
               <div class="img-box">
                 <img src="./images/main-slider21.jpg" alt="" />
@@ -96,7 +104,8 @@
               </div>
             </li>
           </ul>
-          <ul>
+
+          <ul class="swiper-slide promotion-slide">
             <li>
               <div class="img-box">
                 <img src="./images/main-slider31.jpg" alt="" />
@@ -112,7 +121,7 @@
             </li>
           </ul>
 
-          <ul>
+          <ul class="swiper-slide">
             <li>
               <div class="img-box">
                 <img src="./images/main-slider41.jpg" alt="" />
@@ -126,6 +135,8 @@
             </li>
           </ul>
         </div>
+
+        <div class="swiper-pagination"></div>
       </div>
 
       <div class="main slidwr-warp">
