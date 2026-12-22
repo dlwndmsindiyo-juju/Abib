@@ -585,6 +585,7 @@ footer {
   padding: 2.625rem max(4.44%, calc((100% - var(--container-width)) / 2));
   background: var(--color-black);
   color: var(--color-footer-text);
+  position: relative;
 }
 
 footer > .inner,
@@ -625,6 +626,12 @@ footer a:hover {
   color: var(--color-gray);
 }
 
+.informality {
+  position: absolute;
+  right: 10%;
+  bottom: 10%;
+}
+
 /* 가로 스크롤바 숨김 */
 .category-list,
 .promotion-tabmenu-list,
@@ -657,6 +664,10 @@ footer a:hover {
   background-color: var(--color-white);
   color: var(--color-black);
   border-color: var(--color-white);
+}
+
+.informality {
+  position: absolute;
 }
 
 /* 반응형 */
