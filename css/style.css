@@ -271,7 +271,6 @@ header button:focus-visible {
 .promotion-tabmenu-list .active a {
   color: var(--color-text);
   font-weight: var(--font-weight-semibold);
-  text-decoration: underline;
   text-underline-offset: 0.5rem;
   text-decoration-thickness: 2px;
 }
@@ -541,7 +540,7 @@ footer address {
 }
 
 footer a:hover {
-  text-decoration: underline;
+  color: var(--color-gray);
 }
 
 /* 가로 스크롤바 숨김 */
