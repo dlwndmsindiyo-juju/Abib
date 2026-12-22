@@ -637,8 +637,7 @@ footer a:hover {
 .main-slider .text-box a,
 .promtion-list > ul > li > a:last-child,
 .product-list .cart,
-.more-btn a,
-.lang-toggle {
+.more-btn a {
   transition:
     background-color 0.3s ease,
     color 0.3s ease,
@@ -648,8 +647,7 @@ footer a:hover {
 .main-slider .text-box a:is(:hover, :focus-visible),
 .promtion-list > ul > li > a:last-child:is(:hover, :focus-visible),
 .product-list .cart:is(:hover, :focus-visible),
-.story-wrap .more-btn a:is(:hover, :focus-visible),
-.lang-toggle:is(:hover, :focus-visible) {
+.story-wrap .more-btn a:is(:hover, :focus-visible) {
   background-color: var(--color-black);
   color: var(--color-white);
   border-color: var(--color-black);
