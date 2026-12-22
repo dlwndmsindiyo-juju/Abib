@@ -119,3 +119,14 @@ scrollLists.forEach((list) => {
     true,
   );
 });
+
+// 프로모션 탭메뉴
+const promotionTabs = document.querySelectorAll(".promotion-tabmenu-list li");
+
+promotionTabs.forEach((tab) => {
+  tab.addEventListener("click", (e) => {
+    e.preventDefault();
+    promotionTabs.forEach((item) => item.classList.remove("active"));
+    tab.classList.add("active");
+  });
+});
