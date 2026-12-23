@@ -770,3 +770,153 @@ footer a:hover {
     height: 15rem;
   }
 }
+
+/* 장바구니 */
+.cart-dialog {
+  width: min(85rem, calc(100% - 3rem));
+  max-width: 100%;
+  max-height: 90vh;
+  margin: auto;
+  padding: 2rem;
+  border: 0;
+  overflow-y: auto;
+  color: var(--color-text);
+}
+
+.cart-dialog[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.cart-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.cart-header {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  margin: -2rem -2rem 0;
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
+.cart-header h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.cart-header button {
+  font-size: 1.25rem;
+}
+
+.cart-items,
+.cart-empty {
+  grid-column: 1;
+  grid-row: 2;
+  min-width: 0;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.cart-item img {
+  width: 7.5rem;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.cart-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.cart-info h3 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.cart-price {
+  margin-top: 0.75rem;
+  font-size: 1rem;
+}
+
+.cart-quantity {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.cart-quantity button {
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid #ddd;
+}
+
+.cart-quantity button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.cart-item > button {
+  align-self: flex-start;
+  color: var(--color-gray);
+}
+
+.cart-empty {
+  padding: 3rem 0;
+  text-align: center;
+  color: var(--color-gray);
+}
+
+.cart-total {
+  grid-column: 2;
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem;
+  border: 1px solid #ddd;
+  font-size: 1.125rem;
+}
+
+.cart-total strong {
+  color: #007aff;
+  white-space: nowrap;
+}
+
+@media (max-width: 48rem) {
+  .cart-dialog {
+    width: calc(100% - 1.5rem);
+    padding: 1rem;
+  }
+
+  .cart-dialog[open] {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .cart-header {
+    margin: -1rem -1rem 0;
+  }
+
+  .cart-total {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .cart-item img {
+    width: 5rem;
+  }
+}

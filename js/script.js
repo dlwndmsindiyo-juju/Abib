@@ -57,21 +57,98 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-// 장바구니 수량
+// 장바구니
 const cartCount = document.querySelector(".gnb-list .cart span");
-const cartButtons = document.querySelectorAll(
-  ".promtion-list li > a:last-child, .product-list .cart",
-);
+const cartToggle = document.querySelector(".gnb-list .cart a");
+const cartDialog = document.querySelector(".cart-dialog");
+const cartList = document.querySelector(".cart-items");
+const cartEmpty = document.querySelector(".cart-empty");
+const cartTotal = document.querySelector(".cart-total strong");
+const cartTemplate = document.querySelector("#cart-item-template");
+const cartItems = [];
 
-let count = 0;
+function renderCart() {
+  cartList.replaceChildren();
+  cartCount.textContent = cartItems.reduce(
+    (sum, item) => sum + item.quantity,
+    0,
+  );
+  cartEmpty.hidden = cartItems.length > 0;
 
-cartButtons.forEach((button) => {
-  button.addEventListener("click", (e) => {
-    e.preventDefault();
-    count += 1;
-    cartCount.textContent = count;
+  const total = cartItems.reduce(
+    (sum, item) => sum + item.price * item.quantity,
+    0,
+  );
+  cartTotal.textContent = `${total.toLocaleString("ko-KR")}원`;
+
+  cartItems.forEach((item, index) => {
+    const row = cartTemplate.content.firstElementChild.cloneNode(true);
+    row.dataset.index = index;
+    row.querySelector("img").src = item.image;
+    row.querySelector("h3").textContent = item.name;
+    row.querySelector(".cart-price").textContent =
+      `${item.price.toLocaleString("ko-KR")}원`;
+    row.querySelector(".cart-quantity span").textContent = item.quantity;
+    row.querySelector('[data-action="minus"]').disabled = item.quantity === 1;
+    cartList.append(row);
   });
+}
+
+// 상품 담기 (이벤트 위임)
+document.addEventListener("click", (e) => {
+  const button = e.target.closest(
+    ".promtion-list > ul > li > a:last-child, .product-list .cart",
+  );
+  if (!button) return;
+  e.preventDefault();
+
+  const card = button.closest("li");
+  const name = card.querySelector("h3").textContent.trim();
+  const image = card.querySelector(".img-box img").getAttribute("src");
+  const price = Number(
+    card
+      .querySelector(".price-wrap strong:nth-child(2)")
+      .textContent.replaceAll(",", ""),
+  );
+  const volume = card.querySelector(".text-box p").textContent.trim();
+  const id = `${name}-${volume}`;
+  const existing = cartItems.find((item) => item.id === id);
+
+  if (existing) existing.quantity += 1;
+  else cartItems.push({ id, name, image, price, quantity: 1 });
+
+  renderCart();
 });
+
+// 열기
+cartToggle.addEventListener("click", (e) => {
+  e.preventDefault();
+  cartDialog.showModal();
+});
+
+// 수량 변경 및 삭제
+cartList.addEventListener("click", (e) => {
+  const button = e.target.closest("button[data-action]");
+  if (!button) return;
+
+  const index = Number(button.closest(".cart-item").dataset.index);
+  const item = cartItems[index];
+
+  switch (button.dataset.action) {
+    case "plus":
+      item.quantity += 1;
+      break;
+    case "minus":
+      item.quantity = Math.max(1, item.quantity - 1);
+      break;
+    case "remove":
+      cartItems.splice(index, 1);
+      break;
+  }
+  renderCart();
+});
+
+renderCart();
 
 // 가로 스크롤 드래그
 const scrollLists = document.querySelectorAll(

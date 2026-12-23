@@ -59,7 +59,7 @@
               </ul>
             </li>
             <li class="cart">
-              <a href="#"
+              <a href="#" aria-haspopup="dialog"
                 ><img src="./images/bag.svg" alt="장바구니 아이콘" /><span
                   >0</span
                 ></a
@@ -723,5 +723,41 @@
         <p class="informality">개인 포트폴리오를 위한 비공식 디자인입니다</p>
       </div>
     </footer>
+
+    <!-- 장바구니 -->
+    <dialog class="cart-dialog" aria-labelledby="cart-title">
+      <div class="cart-header">
+        <h2 id="cart-title">장바구니</h2>
+        <form method="dialog">
+          <button type="submit" aria-label="닫기">✕</button>
+        </form>
+      </div>
+      <ul class="cart-items"></ul>
+      <p class="cart-empty">장바구니가 비어 있습니다.</p>
+      <div class="cart-total">
+        <span>상품 합계</span>
+        <strong>0원</strong>
+      </div>
+    </dialog>
+
+    <template id="cart-item-template">
+      <li class="cart-item">
+        <img alt="" />
+        <div class="cart-info">
+          <h3></h3>
+          <p class="cart-price"></p>
+          <div class="cart-quantity">
+            <button type="button" data-action="minus" aria-label="수량 줄이기">
+              −
+            </button>
+            <span></span>
+            <button type="button" data-action="plus" aria-label="수량 늘리기">
+              +
+            </button>
+          </div>
+        </div>
+        <button type="button" data-action="remove">삭제</button>
+      </li>
+    </template>
   </body>
 </html>
