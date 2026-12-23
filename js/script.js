@@ -31,30 +31,95 @@ const productLineSwiper = new Swiper(".product-line-list", {
   },
 });
 
-// 언어 선택
-const langMenu = document.querySelector(".lang-menu");
-const langToggle = document.querySelector(".lang-toggle");
+// 반응형 메뉴
+const menuToggle = document.querySelector(".menu-toggle");
+const menuDialog = document.querySelector(".menu-dialog");
+const responsiveMenu = window.matchMedia("(max-width: 64rem)");
 
-function setLangOpen(isOpen) {
-  langMenu.classList.toggle("is-open", isOpen);
-  langToggle.setAttribute("aria-expanded", isOpen);
+function closeMenu() {
+  if (menuDialog?.open) menuDialog.close();
 }
 
-setLangOpen(false);
+if (menuToggle && menuDialog) {
+  menuToggle.addEventListener("click", () => {
+    if (!responsiveMenu.matches || menuDialog.open) return;
+    menuDialog.showModal();
+    menuToggle.setAttribute("aria-expanded", "true");
+    menuDialog.querySelector(".menu-close")?.focus({ preventScroll: true });
+  });
 
-langToggle.addEventListener("click", () => {
-  setLangOpen(!langMenu.classList.contains("is-open"));
-});
+  menuDialog.addEventListener("close", () => {
+    menuToggle.setAttribute("aria-expanded", "false");
+    if (responsiveMenu.matches) menuToggle.focus({ preventScroll: true });
+  });
 
-document.addEventListener("click", (e) => {
-  if (!langMenu.contains(e.target)) setLangOpen(false);
-});
+  menuDialog.addEventListener("click", (e) => {
+    if (e.target !== menuDialog) return;
+    const rect = menuDialog.getBoundingClientRect();
+    if (
+      e.clientX < rect.left ||
+      e.clientX > rect.right ||
+      e.clientY < rect.top ||
+      e.clientY > rect.bottom
+    ) {
+      closeMenu();
+    }
+  });
 
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && langMenu.classList.contains("is-open")) {
-    setLangOpen(false);
-    langToggle.focus();
+  responsiveMenu.addEventListener("change", (e) => {
+    if (!e.matches) closeMenu();
+  });
+}
+
+// PC 서브메뉴
+const desktopItems = document.querySelectorAll(".desktop-nav .has-submenu");
+
+desktopItems.forEach((item) => {
+  const trigger = item.querySelector(":scope > a");
+  const submenu = item.querySelector(":scope > .sub-menu");
+  if (!trigger || !submenu) return;
+
+  function updateExpanded() {
+    trigger.setAttribute(
+      "aria-expanded",
+      String(!submenu.hidden && item.matches(":hover, :focus-within")),
+    );
   }
+
+  trigger.setAttribute("aria-expanded", "false");
+
+  item.addEventListener("pointerenter", () => {
+    submenu.hidden = false;
+    updateExpanded();
+  });
+
+  item.addEventListener("pointerleave", () => {
+    submenu.hidden = false;
+    requestAnimationFrame(updateExpanded);
+  });
+
+  item.addEventListener("focusin", (e) => {
+    if (e.target === trigger) submenu.hidden = false;
+    updateExpanded();
+  });
+
+  item.addEventListener("focusout", () => {
+    requestAnimationFrame(updateExpanded);
+  });
+
+  item.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      trigger.focus({ preventScroll: true });
+      submenu.hidden = true;
+      updateExpanded();
+    } else if (e.key === "ArrowDown" && e.target === trigger) {
+      e.preventDefault();
+      submenu.hidden = false;
+      submenu.querySelector("a")?.focus();
+      updateExpanded();
+    }
+  });
 });
 
 // 장바구니
@@ -390,13 +455,71 @@ function renderPromotion(category) {
 }
 
 // 프로모션 탭메뉴
+function selectPromotion(category) {
+  const tab = [...promotionTabs].find(
+    (item) => item.dataset.category === category,
+  );
+  if (!tab) return;
+
+  promotionTabs.forEach((item) => {
+    item.classList.toggle("active", item === tab);
+  });
+
+  renderPromotion(category);
+}
+
 promotionTabs.forEach((tab) => {
   tab.addEventListener("click", (e) => {
     e.preventDefault();
-    promotionTabs.forEach((item) => item.classList.remove("active"));
-    tab.classList.add("active");
-    renderPromotion(tab.dataset.category);
+    selectPromotion(tab.dataset.category);
   });
 });
 
-renderPromotion("event");
+selectPromotion("event");
+
+// 메뉴 이동
+document.addEventListener("click", (e) => {
+  const link = e.target.closest(".desktop-nav a, .menu-dialog a");
+  if (!link) return;
+
+  const href = link.getAttribute("href");
+  if (!href?.startsWith("#")) return;
+  e.preventDefault();
+
+  if (link.classList.contains("menu-logo")) {
+    closeMenu();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+
+  if (href === "#") return;
+
+  const target = document.getElementById(href.slice(1));
+  if (!target) return;
+
+  if (link.dataset.promotion) {
+    selectPromotion(link.dataset.promotion);
+  }
+
+  if (link.hasAttribute("data-product-line")) {
+    const index = Number(link.dataset.productLine);
+    if (Number.isInteger(index) && index >= 0) {
+      productLineSwiper.slideToLoop(index);
+    }
+  }
+
+  closeMenu();
+
+  const item = link.closest(".has-submenu");
+  if (item) {
+    const submenu = item.querySelector(":scope > .sub-menu");
+    const trigger = item.querySelector(":scope > a");
+    link.blur();
+    if (submenu) submenu.hidden = true;
+    trigger?.setAttribute("aria-expanded", "false");
+  }
+
+  requestAnimationFrame(() => {
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+});

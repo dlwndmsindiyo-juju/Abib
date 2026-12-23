@@ -30,12 +30,156 @@
       </div>
       <div class="header-bottom">
         <div class="inner">
-          <nav>
+          <button
+            type="button"
+            class="menu-toggle"
+            aria-label="메뉴 열기"
+            aria-controls="menu-dialog"
+            aria-expanded="false"
+            aria-haspopup="dialog"
+          >
+            <span class="menu-icon" aria-hidden="true">
+              <img src="./images/ham.svg" alt="" />
+            </span>
+          </button>
+          <nav class="desktop-nav" aria-label="주메뉴">
             <ul class="main-menu">
-              <li><a href="#">프로모션</a></li>
-              <li><a href="#">제품</a></li>
-              <li><a href="#">고객지원</a></li>
-              <li><a href="#">브랜드</a></li>
+              <li class="has-submenu">
+                <a href="#promotion" aria-controls="sub-promotion">프로모션</a>
+                <div class="sub-menu" id="sub-promotion">
+                  <div class="sub-menu-inner">
+                    <div class="sub-menu-group">
+                      <strong>프로모션</strong>
+                      <ul class="sub-menu-list">
+                        <li><a href="#promotion">프로모션</a></li>
+                        <li><a href="#all-products">전 제품</a></li>
+                      </ul>
+                    </div>
+                    <div class="sub-menu-group">
+                      <strong>유형별</strong>
+                      <ul class="sub-menu-list">
+                        <li><a href="#categories">스킨케어</a></li>
+                        <li><a href="#maskpack">페이셜 마스크</a></li>
+                        <li><a href="#categories">선케어</a></li>
+                        <li><a href="#categories">클렌저</a></li>
+                        <li><a href="#categories">바디케어</a></li>
+                      </ul>
+                    </div>
+                    <div class="sub-menu-group">
+                      <strong>기능별</strong>
+                      <ul class="sub-menu-list">
+                        <li><a href="#categories">진정</a></li>
+                        <li><a href="#categories">미백</a></li>
+                        <li><a href="#categories">탄력/보습</a></li>
+                        <li><a href="#categories">수분</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li class="has-submenu">
+                <a href="#all-products" aria-controls="sub-products">제품</a>
+                <div class="sub-menu" id="sub-products">
+                  <div class="sub-menu-inner">
+                    <div class="sub-menu-group">
+                      <strong>제품</strong>
+                      <ul class="sub-menu-list">
+                        <li><a href="#all-products">전 제품</a></li>
+                        <li><a href="#promotion">프로모션</a></li>
+                      </ul>
+                    </div>
+                    <div class="sub-menu-group">
+                      <strong>유형별</strong>
+                      <ul class="sub-menu-list">
+                        <li><a href="#categories">스킨케어</a></li>
+                        <li><a href="#maskpack">페이셜 마스크</a></li>
+                        <li><a href="#categories">선케어</a></li>
+                        <li><a href="#categories">클렌저</a></li>
+                        <li><a href="#categories">바디케어</a></li>
+                      </ul>
+                    </div>
+                    <div class="sub-menu-group">
+                      <strong>기능별</strong>
+                      <ul class="sub-menu-list">
+                        <li><a href="#categories">진정</a></li>
+                        <li><a href="#categories">미백</a></li>
+                        <li><a href="#categories">탄력/보습</a></li>
+                        <li><a href="#categories">수분</a></li>
+                      </ul>
+                    </div>
+                    <div class="sub-menu-group">
+                      <strong>라인별</strong>
+                      <ul class="sub-menu-list">
+                        <li>
+                          <a href="#product-line" data-product-line="1"
+                            >어성초</a
+                          >
+                        </li>
+                        <li>
+                          <a href="#product-line" data-product-line="0"
+                            >글루타치온</a
+                          >
+                        </li>
+                        <li>
+                          <a href="#product-line" data-product-line="2"
+                            >부활초</a
+                          >
+                        </li>
+                        <li>
+                          <a href="#product-line" data-product-line="3"
+                            >수분초</a
+                          >
+                        </li>
+                        <li><a href="#promotion">히알루로닉</a></li>
+                      </ul>
+                    </div>
+                    <div class="sub-menu-group">
+                      <strong>프라그란트</strong>
+                      <ul class="sub-menu-list">
+                        <li><a href="#categories">프라그란트</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li class="has-submenu">
+                <a href="#footer" aria-controls="sub-support">고객지원</a>
+                <div class="sub-menu" id="sub-support">
+                  <div class="sub-menu-inner">
+                    <div class="sub-menu-group">
+                      <strong>고객지원</strong>
+                      <ul class="sub-menu-list">
+                        <li><a href="#promotion">이벤트</a></li>
+                        <li><a href="#">공지사항</a></li>
+                        <li><a href="#">리뷰</a></li>
+                        <li><a href="#">문의하기</a></li>
+                        <li><a href="#">자주 묻는 질문</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li class="has-submenu">
+                <a href="#brand-story" aria-controls="sub-brand">브랜드</a>
+                <div class="sub-menu" id="sub-brand">
+                  <div class="sub-menu-inner">
+                    <div class="sub-menu-group">
+                      <strong>브랜드</strong>
+                      <ul class="sub-menu-list">
+                        <li><a href="#brand-story">브랜드</a></li>
+                        <li><a href="#">콜라보레이션</a></li>
+                      </ul>
+                    </div>
+                    <div class="sub-menu-group">
+                      <strong>캠페인</strong>
+                      <ul class="sub-menu-list">
+                        <li><a href="#main-visual">뮤즈</a></li>
+                        <li><a href="#">컬렉션</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </li>
               <li><a href="#">멤버십</a></li>
             </ul>
           </nav>
@@ -49,15 +193,6 @@
             <li>
               <a href="#"><img src="./images/m_search.svg" alt="돋보기" /></a>
             </li>
-            <li class="lang-menu">
-              <button type="button" class="lang-toggle">KR</button>
-              <ul class="lang-list">
-                <li><a href="#">KO</a></li>
-                <li><a href="#">EN</a></li>
-                <li><a href="#">CN</a></li>
-                <li><a href="#">JP</a></li>
-              </ul>
-            </li>
             <li class="cart">
               <a href="#" aria-haspopup="dialog"
                 ><img src="./images/bag.svg" alt="장바구니 아이콘" /><span
@@ -65,16 +200,114 @@
                 ></a
               >
             </li>
-            <li><a href="#">회원가입</a></li>
+            <li class="join-link"><a href="#">회원가입</a></li>
             <li><a href="#">로그인</a></li>
           </ul>
         </div>
       </div>
     </header>
+    <!-- 반응형 메뉴 -->
+    <dialog class="menu-dialog" id="menu-dialog" aria-label="주메뉴">
+      <div class="menu-header">
+        <a href="#" class="menu-logo">
+          <img src="./images/logo_pc.svg" alt="Abib" />
+        </a>
+        <form method="dialog">
+          <button type="submit" class="menu-close" aria-label="메뉴 닫기">
+            <img src="./images/close.svg" alt="" />
+          </button>
+        </form>
+      </div>
+
+      <nav class="menu-content" aria-label="태블릿 및 모바일 메뉴">
+        <ul class="accordion-menu">
+          <li>
+            <details name="drawer-menu">
+              <summary class="accordion-toggle">
+                <span>프로모션</span>
+                <span class="accordion-icon" aria-hidden="true">
+                  <img src="./images/menu-plus.svg" alt="" />
+                </span>
+              </summary>
+              <ul class="accordion-list">
+                <li><a href="#promotion" data-promotion="event">EVENT</a></li>
+                <li><a href="#promotion" data-promotion="new">NEW</a></li>
+                <li><a href="#promotion" data-promotion="mask">마스크팩</a></li>
+                <li>
+                  <a href="#promotion" data-promotion="recommend">추천</a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details name="drawer-menu">
+              <summary class="accordion-toggle">
+                <span>제품</span>
+                <span class="accordion-icon" aria-hidden="true">
+                  <img src="./images/menu-plus.svg" alt="" />
+                </span>
+              </summary>
+              <ul class="accordion-list">
+                <li><a href="#all-products">전제품</a></li>
+                <li><a href="#categories">단독구성</a></li>
+                <li><a href="#categories">패드</a></li>
+                <li><a href="#maskpack">마스크팩</a></li>
+                <li><a href="#categories">토너</a></li>
+                <li><a href="#categories">세럼</a></li>
+                <li><a href="#categories">크림</a></li>
+                <li><a href="#categories">선케어</a></li>
+                <li><a href="#categories">클렌저</a></li>
+                <li><a href="#categories">프라그란트</a></li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details name="drawer-menu">
+              <summary class="accordion-toggle">
+                <span>고객지원</span>
+                <span class="accordion-icon" aria-hidden="true">
+                  <img src="./images/menu-plus.svg" alt="" />
+                </span>
+              </summary>
+              <ul class="accordion-list">
+                <li><a href="#">주문조회</a></li>
+                <li><a href="#">문의</a></li>
+                <li><a href="#">자주 묻는 질문</a></li>
+                <li><a href="#">고객 센터</a></li>
+                <li><a href="#">매장 정보</a></li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details name="drawer-menu">
+              <summary class="accordion-toggle">
+                <span>브랜드</span>
+                <span class="accordion-icon" aria-hidden="true">
+                  <img src="./images/menu-plus.svg" alt="" />
+                </span>
+              </summary>
+              <ul class="accordion-list">
+                <li><a href="#brand-story">브랜드 스토리</a></li>
+              </ul>
+            </details>
+          </li>
+          <li class="accordion-link">
+            <a href="#">멤버십</a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="menu-member">
+        <a href="#">회원가입</a>
+        <span aria-hidden="true">|</span>
+        <a href="#">로그인</a>
+      </div>
+    </dialog>
+
     <!-- 2 main -->
     <main>
       <!-- 메인 슬라이드 -->
-      <div class="main-slider swiper">
+      <div class="main-slider swiper" id="main-visual">
         <div class="slider-wrapper swiper-wrapper">
           <ul class="swiper-slide">
             <li>
@@ -133,7 +366,7 @@
       </div>
 
       <!-- 카테고리 -->
-      <div class="main slidwr-warp">
+      <div class="main slidwr-warp" id="categories">
         <ul class="category-list">
           <li>
             <a href="#">
@@ -201,7 +434,7 @@
       </div>
 
       <!-- 프로모션 -->
-      <section class="promotion-wrap">
+      <section class="promotion-wrap" id="promotion">
         <div class="inner">
           <h2 class="section-title">프로모션</h2>
           <ul class="promotion-tabmenu-list">
@@ -314,7 +547,7 @@
         </div>
       </section>
       <!-- 마스크팩 -->
-      <section class="maskpack-wrap">
+      <section class="maskpack-wrap" id="maskpack">
         <h2 class="section-title">maskpack</h2>
         <p class="more-btn"><a href="#">view more</a></p>
         <div class="maskpack-bg">
@@ -322,7 +555,7 @@
         </div>
       </section>
       <!-- product line -->
-      <section class="product-line-wrap">
+      <section class="product-line-wrap" id="product-line">
         <h2 class="section-title">product line</h2>
         <div class="product-line-list swiper">
           <div class="swiper-wrapper">
@@ -660,7 +893,7 @@
         </div>
       </section>
       <!-- 브랜드 스토리 -->
-      <section class="brand story-wrap">
+      <section class="brand story-wrap" id="brand-story">
         <h2 class="section-title">
           첫번째 달을 만나다<br />아비브를 만나는 순간 시작되는 새로운 당신
         </h2>
@@ -668,7 +901,7 @@
       </section>
     </main>
     <!-- 3 footer -->
-    <footer>
+    <footer id="footer">
       <div class="inner">
         <div class="footer-list">
           <p>The digital platform for ABIB CO.</p>
