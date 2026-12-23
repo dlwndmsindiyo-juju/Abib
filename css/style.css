@@ -221,6 +221,16 @@ header button:focus-visible {
 .menu-dialog::backdrop {
   background: rgba(0, 0, 0, 0.35);
   backdrop-filter: blur(6px);
+  animation: backdrop-open 0.25s ease-out;
+}
+
+@keyframes backdrop-open {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 body:has(.menu-dialog[open]) {
@@ -304,6 +314,9 @@ body:has(.menu-dialog[open]) {
   flex-shrink: 0;
   font-size: 1.25rem;
   color: var(--color-black);
+  transition:
+    opacity 0.2s ease,
+    transform 0.25s ease;
 }
 
 .accordion-icon img,
@@ -313,10 +326,11 @@ body:has(.menu-dialog[open]) {
 }
 
 .accordion-menu details[open] .accordion-icon {
-  visibility: hidden;
+  opacity: 0;
+  transform: rotate(90deg);
 }
 
-.accordion-menu details[open] > summary::after {
+.accordion-menu details > summary::after {
   position: absolute;
   right: 0;
   top: 50%;
@@ -326,6 +340,30 @@ body:has(.menu-dialog[open]) {
   text-align: center;
   color: var(--color-black);
   font-size: 1.125rem;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.accordion-menu details[open] > summary::after {
+  opacity: 1;
+}
+
+@supports selector(details::details-content) {
+  .accordion-menu details::details-content {
+    display: grid;
+    grid-template-rows: minmax(0, 0fr);
+    overflow: hidden;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.3s ease,
+      opacity 0.25s ease,
+      content-visibility 0.3s allow-discrete;
+  }
+
+  .accordion-menu details[open]::details-content {
+    grid-template-rows: minmax(0, 1fr);
+    opacity: 1;
+  }
 }
 
 .accordion-list {
@@ -342,6 +380,7 @@ body:has(.menu-dialog[open]) {
   display: flex;
   align-items: center;
   min-height: 2.0625rem;
+  transition: color 0.2s ease;
 }
 
 .accordion-list a:is(:hover, :focus-visible) {
@@ -379,11 +418,19 @@ body:has(.menu-dialog[open]) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sub-menu {
+  .sub-menu,
+  .accordion-icon,
+  .accordion-menu details > summary::after,
+  .accordion-list a {
     transition: none;
   }
 
-  .menu-dialog[open] {
+  .accordion-menu details::details-content {
+    transition: none;
+  }
+
+  .menu-dialog[open],
+  .menu-dialog::backdrop {
     animation: none;
   }
 }
@@ -485,7 +532,7 @@ body:has(.menu-dialog[open]) {
 .category-list {
   display: flex;
   gap: 1.3125rem;
-  padding: 2.1875rem 0 2.4375rem;
+  padding: 3.25rem 0 3rem;
   overflow-x: auto;
 }
 
@@ -525,7 +572,7 @@ body:has(.menu-dialog[open]) {
 
 /* 프로모션 */
 .promotion-wrap {
-  padding: 2.5rem 0 4.625rem;
+  padding: 3.25rem 0 5.5rem;
 }
 
 .promotion-wrap .section-title {
@@ -589,12 +636,13 @@ body:has(.menu-dialog[open]) {
 .promtion-list h3,
 .product-list h3 {
   font-size: var(--font-size-product);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-regular);
   margin-bottom: 0.3125rem;
 }
 
 .promtion-list h3 strong,
 .product-list h3 strong {
+  font-weight: inherit;
   margin-left: 0.25rem;
 }
 
@@ -672,7 +720,7 @@ body:has(.menu-dialog[open]) {
 
 /* Product Line */
 .product-line-wrap {
-  padding: 3rem 0 5.6875rem;
+  padding: 4.5rem 0 6rem;
 }
 
 .product-line-list {
@@ -808,7 +856,7 @@ body:has(.menu-dialog[open]) {
 /* All Product */
 .all-products-wrap {
   scroll-margin-top: 6.5625rem;
-  padding: 2.625rem 0 2.75rem;
+  padding: 3.75rem 0 4.5rem;
   text-align: center;
 }
 
@@ -1126,7 +1174,7 @@ footer a:hover {
   }
 
   .category-list {
-    padding-block: 2rem 1.375rem;
+    padding-block: 2.75rem 2rem;
   }
 
   .category-list span {
@@ -1134,7 +1182,7 @@ footer a:hover {
   }
 
   .promotion-wrap {
-    padding-block: 1.25rem 1.875rem;
+    padding-block: 2.5rem 3.25rem;
   }
 
   .promotion-wrap .section-title {
@@ -1166,7 +1214,7 @@ footer a:hover {
   }
 
   .promtion-list > ul > li {
-    flex: 0 0 11rem;
+    flex: 0 0 calc((100% - 2rem) / 3);
     min-width: 0;
   }
 
@@ -1230,12 +1278,12 @@ footer a:hover {
 
   .product-line-wrap {
     --line-image-width: 60.5%;
-    padding-block: 3.9375rem 4rem;
+    padding-block: 4.5rem 4.5rem;
   }
 
   .product-line-wrap .section-title {
     font-size: clamp(1.5rem, 2.93vw, 1.875rem);
-    margin-bottom: 0.25rem;
+    margin-bottom: 1.25rem;
   }
 
   .product-line {
@@ -1309,13 +1357,13 @@ footer a:hover {
   }
 
   .all-products-wrap {
-    padding-block: 1.75rem 2.75rem;
+    padding-block: 2.75rem 3.75rem;
     scroll-margin-top: 6.5625rem;
   }
 
   .all-products-wrap .section-title {
     font-size: clamp(1.5rem, 2.93vw, 1.875rem);
-    margin-bottom: 0.5rem;
+    margin-bottom: 1.25rem;
   }
 
   .story-wrap .section-title {
@@ -1463,7 +1511,7 @@ footer a:hover {
 
   .category-list {
     gap: 0.875rem;
-    padding-block: 1rem 0.9375rem;
+    padding-block: 1.75rem 1.5rem;
   }
 
   .category-list li {
@@ -1471,12 +1519,12 @@ footer a:hover {
   }
 
   .promotion-wrap {
-    padding-bottom: 1rem;
+    padding-block: 1.5rem 2.5rem;
   }
 
   .promotion-wrap .section-title {
     font-size: 1.5rem;
-    margin-bottom: 0.5625rem;
+    margin-bottom: 1rem;
   }
 
   .promotion-tabmenu-list {
@@ -1486,6 +1534,10 @@ footer a:hover {
 
   .promotion-tabmenu-list a {
     min-width: 4.125rem;
+  }
+
+  .promtion-list > ul > li {
+    flex-basis: 11rem;
   }
 
   .maskpack-bg img {
@@ -1498,12 +1550,12 @@ footer a:hover {
 
   .product-line-wrap {
     --line-image-width: 100%;
-    padding-block: 1.5rem 2.8125rem;
+    padding-block: 2.75rem 3.5rem;
   }
 
   .product-line-wrap .section-title {
     font-size: 1.5rem;
-    margin-bottom: 0.8125rem;
+    margin-bottom: 1.125rem;
   }
 
   .product-line {
@@ -1542,9 +1594,13 @@ footer a:hover {
     right: 0;
   }
 
+  .all-products-wrap {
+    padding-block: 2.5rem 3rem;
+  }
+
   .all-products-wrap .section-title {
     font-size: 1.5rem;
-    margin-bottom: 0.8125rem;
+    margin-bottom: 1.125rem;
   }
 
   .brand.story-wrap {
