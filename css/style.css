@@ -1006,7 +1006,6 @@ footer a:hover {
     width: 2.25rem;
     height: 2.25rem;
     margin-top: calc(var(--line-image-width) * 0.318);
-    background: rgba(18, 18, 18, 0.72);
   }
 
   .product-line-next {
